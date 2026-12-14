@@ -1,0 +1,12 @@
+# Compilacion y dependencias (no deben ir al repositorio ni al ZIP)
+target/
+out/
+# IDE
+.idea/
+*.iml
+.vscode/
+# Sistema operativo
+.DS_Store
+Thumbs.db
+# Logs
+*.log
