@@ -3,7 +3,6 @@ package cl.motorfix.util;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
 
-/** Mensajes claros al usuario. */
 public final class Alertas {
 
     private Alertas() { }

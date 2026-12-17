@@ -1,9 +1,9 @@
 package cl.motorfix.model;
 
-/** Hija: vehiculo que ingresa por una reparacion (se cobra mano de obra). */
+
 public class VehiculoReparacion extends VehiculoEnServicio {
 
-    /** Valor de la hora de mano de obra (supuesto del caso, ajustable). */
+
     public static final double VALOR_HORA_MANO_OBRA = 15000;
 
     private String tipoServicio;

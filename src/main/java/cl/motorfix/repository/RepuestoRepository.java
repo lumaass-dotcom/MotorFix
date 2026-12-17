@@ -6,7 +6,6 @@ import cl.motorfix.model.Repuesto;
 
 import java.util.List;
 
-/** REPOSITORY de repuestos: el controlador solo habla con esta clase. */
 public class RepuestoRepository {
 
     private final RepuestoDAO dao;
@@ -19,12 +18,10 @@ public class RepuestoRepository {
         return dao.listarTodos();
     }
 
-    /** Repuestos compatibles con el modelo (todos, tengan o no stock). */
     public List<Repuesto> buscarPorModelo(String modelo) throws AccesoDatosException {
         return dao.buscarPorModelo(modelo);
     }
 
-    /** SOBRECARGA: igual que la anterior, pero puede limitar el resultado a los disponibles en tienda. */
     public List<Repuesto> buscarPorModelo(String modelo, boolean soloDisponibles) throws AccesoDatosException {
         List<Repuesto> lista = dao.buscarPorModelo(modelo);
         if (soloDisponibles) {

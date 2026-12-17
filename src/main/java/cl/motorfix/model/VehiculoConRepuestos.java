@@ -1,13 +1,6 @@
 package cl.motorfix.model;
 
-/**
- * Hija: vehiculo que requiere un repuesto de la tienda.
- * COLABORACION entre objetos: mantiene una referencia a un objeto Repuesto (asociacion),
- * y los datos del repuesto se consultan a traves de el (sin duplicarlos).
- */
 public class VehiculoConRepuestos extends VehiculoEnServicio {
-
-    /** Recargo por pedido especial cuando el repuesto no esta disponible en tienda (supuesto del caso). */
     public static final double RECARGO_PEDIDO_ESPECIAL = 0.10;
 
     private Repuesto repuesto;
@@ -50,7 +43,6 @@ public class VehiculoConRepuestos extends VehiculoEnServicio {
     public Repuesto getRepuesto() { return repuesto; }
     public void setRepuesto(Repuesto repuesto) { this.repuesto = repuesto; }
 
-    // Accesos directos con los nombres del caso de estudio (delegan en el objeto Repuesto)
     public String getCodigoRepuesto() { return repuesto.getCodigo(); }
     public String getNombreRepuesto() { return repuesto.getNombre(); }
     public int getStockDisponible() { return repuesto.getStock(); }

@@ -19,10 +19,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
-/**
- * Implementacion CONCRETA del DAO de vehiculos sobre MySQL.
- * Recibe por constructor el DAO de repuestos (inyeccion) para armar la asociacion VehiculoConRepuestos -> Repuesto.
- */
 public class VehiculoDAOMySQL implements VehiculoDAO {
 
     private static final String SELECT_BASE =

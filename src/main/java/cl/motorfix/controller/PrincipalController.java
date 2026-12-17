@@ -24,7 +24,6 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 
-/** CONTROLADOR de la ventana principal. Solo habla con los Repository (nunca con el DAO). */
 public class PrincipalController {
 
     @FXML private TextField txtBuscar;
@@ -45,7 +44,6 @@ public class PrincipalController {
         this.repuestoRepository = repuestoRepository;
     }
 
-    /** Se ejecuta automaticamente cuando JavaFX termino de cargar el FXML e inyectar los @FXML. */
     @FXML
     public void initialize() {
         configurarColumnas();
@@ -67,10 +65,6 @@ public class PrincipalController {
         colFecha.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getFechaLimite()));
     }
 
-    /**
-     * ObservableList -> FilteredList -> SortedList -> TableView.
-     * El listener del campo de texto cambia el predicado en cada tecla (escribir o borrar), sin boton "Buscar".
-     */
     private void configurarTablaYFiltro() {
         filtrados = new FilteredList<>(datos, v -> true);
         SortedList<VehiculoEnServicio> ordenados = new SortedList<>(filtrados);
@@ -101,7 +95,6 @@ public class PrincipalController {
         return campo != null && campo.toLowerCase().contains(texto);
     }
 
-    /** Recarga desde la BD y refresca la tabla. La invoca tambien la segunda ventana (callback). */
     public void cargarDatos() {
         try {
             vehiculoRepository.cargar();
@@ -157,7 +150,6 @@ public class PrincipalController {
         txtBuscar.clear();
     }
 
-    /** Navegacion: abre la segunda ventana pasandole (por constructor) repositorios, callback y datos. */
     private void abrirSegundaVentana(VehiculoEnServicio vehiculoAEditar, String modeloSugerido) {
         try {
             FXMLLoader cargador = new FXMLLoader(getClass().getResource("/cl/motorfix/view/segunda_ventana.fxml"));

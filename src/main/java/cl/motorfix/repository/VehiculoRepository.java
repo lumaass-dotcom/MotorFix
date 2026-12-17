@@ -10,11 +10,6 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/**
- * REPOSITORY: punto unico de acceso para el controlador. Usa la INTERFAZ VehiculoDAO (no conoce MySQL)
- * y mantiene una coleccion temporal (LinkedHashMap patente -> vehiculo) sincronizada con la base de datos.
- * Se eligio un Map porque la patente es unica y las busquedas por patente son O(1), manteniendo el orden de carga.
- */
 public class VehiculoRepository {
 
     private final VehiculoDAO dao;
@@ -24,7 +19,6 @@ public class VehiculoRepository {
         this.dao = dao;
     }
 
-    /** Recarga la coleccion desde la base de datos. */
     public void cargar() throws AccesoDatosException {
         List<VehiculoEnServicio> desdeBD = dao.listarTodos();
         vehiculos.clear();
@@ -61,7 +55,6 @@ public class VehiculoRepository {
         }
     }
 
-    /** Suma (con un ciclo) el costo total de todos los vehiculos: usa polimorfismo en calcularCostoTotal(). */
     public double calcularTotalEstimado() {
         double total = 0;
         for (VehiculoEnServicio v : vehiculos.values()) {

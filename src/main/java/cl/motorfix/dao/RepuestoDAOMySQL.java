@@ -13,7 +13,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
-/** Implementacion CONCRETA del DAO de repuestos sobre MySQL (JDBC + sentencias parametrizadas). */
 public class RepuestoDAOMySQL implements RepuestoDAO {
 
     private static final String SELECT_BASE =
@@ -103,7 +102,6 @@ public class RepuestoDAOMySQL implements RepuestoDAO {
         }
     }
 
-    /** Devuelve codigo -> lista de modelos compatibles. */
     private Map<String, List<String>> cargarModelos(Connection con) throws SQLException {
         Map<String, List<String>> mapa = new HashMap<>();
         String sql = "SELECT codigo_repuesto, modelo FROM repuesto_modelo ORDER BY modelo";

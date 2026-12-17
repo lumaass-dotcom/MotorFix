@@ -29,11 +29,6 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
 
-/**
- * Segunda ventana: buscar repuestos por modelo, registrar/editar vehiculos y registrar repuestos.
- * Recibe por constructor los repositorios, un callback para refrescar la ventana principal,
- * el vehiculo a editar (o null) y un modelo sugerido (o null).
- */
 public class SegundaVentanaController {
 
     private static final String TIPO_REPARACION = "Reparación";
@@ -91,7 +86,6 @@ public class SegundaVentanaController {
         }
     }
 
-    // ------------------------------------------------------------------ busqueda
     private void configurarTablaRepuestos() {
         colRCodigo.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getCodigo()));
         colRNombre.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getNombre()));
@@ -124,7 +118,6 @@ public class SegundaVentanaController {
         }
     }
 
-    // ------------------------------------------------------------------ formulario de vehiculo
     private void configurarFormularioVehiculo() {
         cmbTipo.setItems(FXCollections.observableArrayList(TIPO_REPARACION, TIPO_REPUESTO));
         cmbTipo.valueProperty().addListener((obs, anterior, nuevo) -> mostrarPanelSegunTipo(nuevo));
@@ -156,7 +149,6 @@ public class SegundaVentanaController {
         }
     }
 
-    /** Modo edicion: rellena el formulario con el vehiculo recibido y bloquea patente y tipo. */
     private void prepararEdicion() {
         VehiculoEnServicio v = vehiculoEnEdicion;
         txtPatente.setText(v.getPatente());
@@ -245,7 +237,6 @@ public class SegundaVentanaController {
         cmbRepuesto.setValue(null);
     }
 
-    // ------------------------------------------------------------------ formulario de repuesto
     @FXML
     private void guardarRepuesto() {
         try {

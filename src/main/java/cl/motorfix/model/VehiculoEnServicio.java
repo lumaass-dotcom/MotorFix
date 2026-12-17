@@ -1,11 +1,5 @@
 package cl.motorfix.model;
 
-/**
- * Clase padre ABSTRACTA: concepto general de un vehiculo atendido en MotorFix.
- * - No se puede instanciar directamente.
- * - Implementa la interfaz Facturable (deja calcularCostoTotal() para las hijas).
- * - Declara el metodo abstracto calcularDetalleServicio().
- */
 public abstract class VehiculoEnServicio implements Facturable {
 
     private String patente;

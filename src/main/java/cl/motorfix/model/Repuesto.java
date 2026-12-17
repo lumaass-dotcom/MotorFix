@@ -3,7 +3,7 @@ package cl.motorfix.model;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Pieza del catalogo de la tienda. Un repuesto es compatible con varios modelos de vehiculo. */
+/** NO TOCAR, ESTA AMARRAO CON CUERDA, FUNCIONA, DEJALO ASI NOMA**/
 public class Repuesto {
 
     private String codigo;
@@ -23,7 +23,6 @@ public class Repuesto {
         this.precio = precio;
     }
 
-    /** true si el modelo indicado esta en la lista de compatibles (ignora mayusculas). */
     public boolean esCompatibleCon(String modelo) {
         if (modelo == null || modelo.isBlank()) {
             return false;
@@ -36,7 +35,6 @@ public class Repuesto {
         return false;
     }
 
-    /** Modelos como texto para mostrar en la tabla: "Corolla, Yaris, Hilux". */
     public String getModelosCompatiblesTexto() {
         return String.join(", ", modelosCompatibles);
     }

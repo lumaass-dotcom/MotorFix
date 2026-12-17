@@ -14,11 +14,8 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 
-/**
- * Clase de inicio de JavaFX (ciclo de vida: main -> launch -> start). Es la "raiz de composicion":
- * aqui se elige la implementacion concreta del DAO y se inyecta en los Repository.
- * A partir de aqui, controlador y repositorio solo conocen las INTERFACES.
- */
+/** Clase de inicio - "launcher"
+ * ta funcando de pana... por ahora **/
 public class App extends Application {
 
     @Override
