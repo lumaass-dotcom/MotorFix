@@ -1,0 +1,6 @@
+.titulo { -fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #1f3a5f; }
+.barra-estado { -fx-background-color: #eef2f7; -fx-border-color: #cfd8e3; -fx-border-width: 1 0 0 0; }
+.detalle { -fx-font-style: italic; -fx-text-fill: #34495e; }
+.button { -fx-background-radius: 6; -fx-cursor: hand; }
+.table-view .column-header-background { -fx-background-color: #1f3a5f; }
+.table-view .column-header .label { -fx-text-fill: white; -fx-font-weight: bold; }

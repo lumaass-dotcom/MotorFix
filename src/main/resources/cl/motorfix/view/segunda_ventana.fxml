@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<TabPane fx:id="tabPane" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+         fx:controller="cl.motorfix.controller.SegundaVentanaController"
+         prefWidth="940" prefHeight="580" tabClosingPolicy="UNAVAILABLE">
+    <tabs>
+
+        <Tab text="Buscar repuestos por modelo">
+            <content>
+                <VBox spacing="10">
+                    <padding><Insets top="15" right="15" bottom="15" left="15"/></padding>
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="Modelo del vehículo:"/>
+                        <TextField fx:id="txtBuscarModelo" promptText="Ej: Corolla, Hilux, Accent..." prefWidth="280"/>
+                        <CheckBox fx:id="chkSoloDisponibles" text="Solo disponibles en tienda"/>
+                        <Label fx:id="lblResultados"/>
+                    </HBox>
+                    <TableView fx:id="tablaRepuestos" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="colRCodigo" text="Código" prefWidth="90"/>
+                            <TableColumn fx:id="colRNombre" text="Repuesto" prefWidth="210"/>
+                            <TableColumn fx:id="colRModelos" text="Modelos compatibles" prefWidth="240"/>
+                            <TableColumn fx:id="colRStock" text="Stock" prefWidth="70"/>
+                            <TableColumn fx:id="colRDisponible" text="En tienda" prefWidth="90"/>
+                            <TableColumn fx:id="colRPrecio" text="Precio" prefWidth="130"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+            </content>
+        </Tab>
+
+        <Tab text="Registrar / editar vehículo">
+            <content>
+                <VBox spacing="12">
+                    <padding><Insets top="15" right="15" bottom="15" left="15"/></padding>
+                    <GridPane hgap="12" vgap="10">
+                        <Label text="Patente *" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtPatente" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                        <Label text="Dueño *" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+                        <TextField fx:id="txtDueno" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+
+                        <Label text="Marca *" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtMarca" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                        <Label text="Modelo *" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+                        <TextField fx:id="txtModelo" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+
+                        <Label text="Problema reportado *" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtProblema" GridPane.rowIndex="2" GridPane.columnIndex="1" GridPane.columnSpan="3"/>
+
+                        <Label text="Costo estimado *" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtCosto" promptText="Ej: 45000" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                        <Label text="Fecha límite *" GridPane.rowIndex="3" GridPane.columnIndex="2"/>
+                        <TextField fx:id="txtFecha" promptText="dd/MM/yyyy" GridPane.rowIndex="3" GridPane.columnIndex="3"/>
+
+                        <Label text="Tipo de atención" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                        <ComboBox fx:id="cmbTipo" prefWidth="200" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+                    </GridPane>
+
+                    <GridPane fx:id="panelReparacion" hgap="12" vgap="10">
+                        <Label text="Tipo de servicio *" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtTipoServicio" promptText="Ej: Frenos" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                        <Label text="Horas mano de obra *" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+                        <TextField fx:id="txtHoras" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+                    </GridPane>
+
+                    <GridPane fx:id="panelRepuesto" hgap="12" vgap="10">
+                        <Label text="Repuesto *" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                        <ComboBox fx:id="cmbRepuesto" prefWidth="300" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                        <Label fx:id="lblInfoRepuesto" GridPane.rowIndex="1" GridPane.columnIndex="0" GridPane.columnSpan="2"/>
+                    </GridPane>
+
+                    <Button fx:id="btnGuardarVehiculo" text="Guardar vehículo" onAction="#guardarVehiculo" defaultButton="true"/>
+                </VBox>
+            </content>
+        </Tab>
+
+        <Tab text="Registrar repuesto">
+            <content>
+                <VBox spacing="12">
+                    <padding><Insets top="15" right="15" bottom="15" left="15"/></padding>
+                    <GridPane hgap="12" vgap="10">
+                        <Label text="Código *" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtRCodigo" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                        <Label text="Nombre *" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+                        <TextField fx:id="txtRNombre" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+
+                        <Label text="Modelos compatibles *" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtRModelos" promptText="Separados por coma: Corolla, Yaris" GridPane.rowIndex="1" GridPane.columnIndex="1" GridPane.columnSpan="3"/>
+
+                        <Label text="Stock *" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtRStock" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                        <Label text="Precio *" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+                        <TextField fx:id="txtRPrecio" GridPane.rowIndex="2" GridPane.columnIndex="3"/>
+
+                        <CheckBox fx:id="chkRDisponible" text="Disponible en tienda" selected="true" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                    </GridPane>
+                    <Button text="Guardar repuesto" onAction="#guardarRepuesto"/>
+                </VBox>
+            </content>
+        </Tab>
+    </tabs>
+</TabPane>

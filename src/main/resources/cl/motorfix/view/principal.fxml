@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.motorfix.controller.PrincipalController">
+    <top>
+        <VBox spacing="10">
+            <padding><Insets top="15" right="15" bottom="10" left="15"/></padding>
+            <Label text="MotorFix - Vehículos en servicio" styleClass="titulo"/>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Buscar:"/>
+                <TextField fx:id="txtBuscar" prefWidth="380"
+                           promptText="Patente, marca, modelo, dueño, problema o tipo de servicio..."/>
+                <Button text="Limpiar" onAction="#limpiarBusqueda"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Registrar / Repuestos..." onAction="#abrirRegistro"/>
+                <Button text="Editar seleccionado" onAction="#editarSeleccionado"/>
+                <Button text="Eliminar seleccionado" onAction="#eliminarSeleccionado"/>
+            </HBox>
+        </VBox>
+    </top>
+    <center>
+        <TableView fx:id="tabla">
+            <BorderPane.margin><Insets left="15" right="15"/></BorderPane.margin>
+            <columns>
+                <TableColumn fx:id="colPatente" text="Patente" prefWidth="80"/>
+                <TableColumn fx:id="colMarca" text="Marca" prefWidth="90"/>
+                <TableColumn fx:id="colModelo" text="Modelo" prefWidth="90"/>
+                <TableColumn fx:id="colDueno" text="Dueño" prefWidth="120"/>
+                <TableColumn fx:id="colProblema" text="Problema" prefWidth="200"/>
+                <TableColumn fx:id="colTipoServicio" text="Tipo de servicio" prefWidth="150"/>
+                <TableColumn fx:id="colRepuestoStock" text="Repuesto / Stock" prefWidth="170"/>
+                <TableColumn fx:id="colDisponible" text="Disponible en tienda" prefWidth="125"/>
+                <TableColumn fx:id="colCosto" text="Costo" prefWidth="90"/>
+                <TableColumn fx:id="colFecha" text="Fecha límite" prefWidth="95"/>
+            </columns>
+        </TableView>
+    </center>
+    <bottom>
+        <VBox spacing="4" styleClass="barra-estado">
+            <padding><Insets top="8" right="15" bottom="8" left="15"/></padding>
+            <Label fx:id="lblDetalle" styleClass="detalle"/>
+            <Label fx:id="lblEstado"/>
+        </VBox>
+    </bottom>
+</BorderPane>
