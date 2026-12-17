@@ -4,7 +4,7 @@ Aplicación de escritorio **Java 17+ / JavaFX / Maven / MySQL**, arquitectura **
 Asignatura DSY1102 – Evaluación Final Transversal (Encargo con Defensa).
 
 ## Creado en
-JDK 17 o superior · IntelliJ IDEA · MySQL 8 + MySQL Workbench · Maven (incluido en IntelliJ)
+JDK · IntelliJ · MySQL
 
 ## Arquitectura
 ```
